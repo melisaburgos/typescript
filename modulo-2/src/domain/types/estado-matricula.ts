@@ -16,7 +16,8 @@ export interface MatriculaFinalizada {
 export type EstadoMatricula =
 | MatriculaActiva
 | MatriculaSuspendida
-| MatriculaFinalizada;
+| MatriculaFinalizada
+
 export function generarReporte(estado: EstadoMatricula): string {
     switch (estado.tipo) {
         case "ACTIVA":
@@ -27,6 +28,10 @@ export function generarReporte(estado: EstadoMatricula): string {
 
                 case "FINALIZADA":
                     return `Matricula finalizada. Nota media: ${estado.notaMedia}.`;
+
+                    default:
+                        const comprobacionExhaustiva: never = estado;
+                        throw new Error( `Estado no contemplado: ${comprobacionExhaustiva}` );
                     
     }
 }

@@ -234,3 +234,15 @@ El laboratorio ha permitido aplicar conceptos avanzados de TypeScript relacionad
 La arquitectura desarrollada establece una separación clara entre el dominio y los servicios de acceso a datos, favoreciendo la reutilización, el mantenimiento y la escalabilidad del código.
 
 Los conocimientos adquiridos servirán como base para el desarrollo del módulo 3 y su integración con React.
+
+## 13. Refactorización y análisis exhaustivo (Módulo 3)
+
+Se ha mejorado la función `generarReporte` incorporando el patrón de análisis exhaustivo mediante el tipo `never` en el bloque `default` del `switch`.
+
+Para verificar su funcionamiento, se ha añadido temporalmente un cuarto estado denominado `MatriculaCancelada` a la unión discriminada `EstadoMatricula`.
+
+TypeScript ha detectado correctamente que el nuevo estado no estaba contemplado en el `switch`, generando un error de tipado.
+
+Después de eliminar el estado temporal, se han restaurado los tres estados originales y se han ejecutado nuevamente las pruebas funcionales y la comprobación del tipado estricto.
+
+Esta mejora permite detectar estados no contemplados durante el desarrollo, reduciendo el riesgo de errores en tiempo de ejecución y favoreciendo la escalabilidad del código.
